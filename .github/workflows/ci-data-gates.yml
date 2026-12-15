@@ -1,0 +1,50 @@
+name: CI Data Quality Gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  data-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run environment preflight
+        run: python scripts/doctor.py
+
+      - name: Seed warehouse and run dbt build + tests
+        env:
+          PYTHONPATH: src
+          TASKFLOW_DUCKDB_PATH: ../data/generated/taskflow_warehouse.duckdb
+        run: |
+          python scripts/run_pipeline.py
+          cd dbt_project
+          dbt build --profiles-dir .
+
+      - name: Run pytest contract, PII, and reconciliation suite
+        run: pytest -q
+
+      - name: Upload sanitized dbt summary (no PII)
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dbt-run-results
+          path: dbt_project/target/run_results.json
+          if-no-files-found: warn
+          retention-days: 7

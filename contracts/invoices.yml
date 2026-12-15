@@ -1,0 +1,44 @@
+name: invoices
+version: "1.0.0"
+owner: taskflow-billing
+description: OLTP invoice extract feeding stg_invoices and fct_invoices.
+primary_key:
+  - invoice_id
+columns:
+  invoice_id:
+    type: integer
+    nullable: false
+  workspace_id:
+    type: integer
+    nullable: false
+    references: workspaces.workspace_id
+  subscription_id:
+    type: integer
+    nullable: false
+    references: subscriptions.subscription_id
+  billing_period:
+    type: date
+    nullable: false
+  issued_at:
+    type: timestamp
+    nullable: false
+  amount_cents:
+    type: integer
+    nullable: false
+    min: 0
+  currency:
+    type: string
+    nullable: false
+    allowed:
+      - USD
+      - EUR
+  status:
+    type: string
+    nullable: false
+    allowed:
+      - paid
+      - open
+      - void
+  updated_at:
+    type: timestamp
+    nullable: false

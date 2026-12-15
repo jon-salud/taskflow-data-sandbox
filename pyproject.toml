@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "taskflow-data-sandbox"
+version = "1.0.0"
+description = "Zero-Docker SQLite, DuckDB, dbt-duckdb, and pytest sandbox for Data Testing, Practice SQL & Automated ETL Verification."
+requires-python = ">=3.10"
+dependencies = [
+  "duckdb>=1.1.0,<2.0",
+  "dbt-core>=1.8.0,<2.0",
+  "dbt-duckdb>=1.8.0,<2.0",
+  "pytest>=8.0.0,<9.0",
+  "Faker>=24.0.0,<38.0",
+  "PyYAML>=6.0.1,<7.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra"

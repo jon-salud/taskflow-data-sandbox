@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: stg_invoices
+    columns:
+      - name: invoice_id
+        data_tests:
+          - not_null
+          - unique
+      - name: workspace_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_workspaces')
+                field: workspace_id
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["paid", "open", "void"]
+      - name: currency
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["USD", "EUR"]
+
+  - name: stg_workspaces
+    columns:
+      - name: workspace_id
+        data_tests:
+          - not_null
+          - unique
+
+  - name: stg_safe_users
+    columns:
+      - name: user_id
+        data_tests:
+          - not_null
+          - unique
+
+  - name: dim_customer_scd2
+    columns:
+      - name: scd_key
+        data_tests:
+          - not_null
+          - unique
+      - name: workspace_id
+        data_tests:
+          - not_null
+
+  - name: fct_invoices
+    columns:
+      - name: invoice_id
+        data_tests:
+          - not_null
+          - unique
+      - name: amount_cents
+        data_tests:
+          - not_null
+
+  - name: mart_bi_revenue
+    columns:
+      - name: billing_period
+        data_tests:
+          - not_null
+          - unique

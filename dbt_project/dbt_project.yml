@@ -1,0 +1,23 @@
+name: taskflow_data
+version: "1.0.0"
+config-version: 2
+
+profile: taskflow_data
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+vars:
+  warn_hiding_error: false
+
+models:
+  taskflow_data:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

@@ -1,0 +1,7 @@
+taskflow_data:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('TASKFLOW_DUCKDB_PATH', '../data/generated/taskflow_warehouse.duckdb') }}"
+      threads: 2

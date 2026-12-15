@@ -1,0 +1,29 @@
+name: usage_events
+version: "1.0.0"
+owner: taskflow-telemetry
+description: Daily workspace product usage event drop in JSONL format.
+primary_key:
+  - event_id
+columns:
+  event_id:
+    type: string
+    nullable: false
+  workspace_id:
+    type: integer
+    nullable: false
+    references: workspaces.workspace_id
+  event_type:
+    type: string
+    nullable: false
+    allowed:
+      - task_created
+      - task_completed
+      - export_run
+      - seat_invited
+  event_ts:
+    type: timestamp
+    nullable: false
+  units:
+    type: integer
+    nullable: false
+    min: 1

@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: taskflow_raw
+    schema: raw
+    tables:
+      - name: safe_users
+      - name: workspaces
+      - name: workspace_seats
+      - name: subscriptions
+      - name: customer_tier_history
+      - name: invoices
+      - name: refunds
+      - name: usage_events
+      - name: billing_adjustments
