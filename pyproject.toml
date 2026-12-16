@@ -5,6 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "taskflow-data-sandbox"
 version = "1.0.0"
+license = { text = "MIT" }
 description = "Zero-Docker SQLite, DuckDB, dbt-duckdb, and pytest sandbox for Data Testing, Practice SQL & Automated ETL Verification."
 requires-python = ">=3.10"
 dependencies = [
